@@ -1,4 +1,4 @@
-/* Gegenereerd door build.py uit de <helmet>-stijlen van het ontwerp. Niet handmatig aanpassen; gebruik static/css/extra.css. */
+/* Interactie: hover, focus, overgangen en schermbreedte-regels voor de vaste lb-classes. Op elke pagina. */
 @media (max-width:1100px){.lb-nav-desktop{display:none !important}.lb-nav-toggle{display:flex}}
 @media (min-width:1101px){.lb-mobile-panel{display:none !important}}
 header.lb-sticky{position:sticky;top:0;z-index:60}
@@ -54,3 +54,8 @@ h1,h2,h3{font-family:'Helvetica Neue Condensed','Roboto Condensed','Arial Narrow
 .lb-pack:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,51,141,.16)}
 .lb-pack[aria-pressed="false"]:hover{border-color:#00338D !important}
 .lb-pack:focus-visible,.lb-topic:focus-visible{outline:3px solid #EBB700;outline-offset:3px}
+
+/* Formulieren altijd licht, ook als de browser of omgeving een donker kleurenschema gebruikt */
+:root{color-scheme:light}
+input,textarea,select{color-scheme:light}
+textarea{background-color:#FFFFFF;color:#13203F}
