@@ -62,7 +62,7 @@ jobs:
             api/**
 
       # lionsbommelerwaard.nl itself is still served by old host, so test the SmarterASP.NET temporary
-      # address of the /lionsbommelerwaard.nl/ folder (the same host the email API deploy tests).
+      # address of the /lionsbommelerwaard/ folder (the same host the email API deploy tests).
       - name: Smoke test website at SmarterASP.NET
         continue-on-error: true
         run: |
