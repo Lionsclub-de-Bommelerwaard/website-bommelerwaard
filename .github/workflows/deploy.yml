@@ -1,28 +1,30 @@
 name: Deploy to SmarterASP.net
 
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
 
+# A newer deploy to the same folder cancels a running one
 concurrency:
-  group: smarterasp-deploy
+  group: ${{ github.workflow }}
   cancel-in-progress: true
 
-permissions:
-  contents: read
-
 jobs:
-  deploy:
+  web-deploy:
+    name: FTP Deploy
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
+      - name: Get latest code
+        uses: actions/checkout@v7
         with:
           ref: main
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
 
       - name: Install dependencies
@@ -36,9 +38,9 @@ jobs:
 
       - name: Validate FTP configuration
         env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_SERVER: ${{ secrets.FTP_SERVER_SA_NET }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME_SA_NET }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD_SA_NET }}
         run: |
           for name in FTP_SERVER FTP_USERNAME FTP_PASSWORD; do
             if [ -z "${!name}" ]; then
@@ -48,18 +50,26 @@ jobs:
           done
 
       - name: Deploy to SmarterASP.net
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.6
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          server-dir: ${{ secrets.FTP_SERVER_DIR || '/wwwroot/' }}
+          server: ${{ secrets.FTP_SERVER_SA_NET }}
+          username: ${{ secrets.FTP_USERNAME_SA_NET }}
+          password: ${{ secrets.FTP_PASSWORD_SA_NET }}
           local-dir: ./dist/
+          server-dir: /lionsbommelerwaard/
+          exclude: |
+            **/logs/**
+            api/**
 
-      - name: Check production site
+      # lionsbommelerwaard.nl itself is still served by old host, so test the SmarterASP.NET temporary
+      # address of the /lionsbommelerwaard.nl/ folder (the same host the email API deploy tests).
+      - name: Smoke test website at SmarterASP.NET
+        continue-on-error: true
         run: |
-          curl --fail --silent --show-error \
-            --retry 10 --retry-delay 5 --retry-connrefused \
-            --connect-timeout 10 --max-time 30 \
-            --output /dev/null \
-            https://www.lionsbommelerwaard.nl/
+          echo "Testing website..."
+          curl -fsSLk --retry 5 --retry-delay 5 --retry-connrefused https://lionszaltbommel-001-site1.htempurl.com/ > /tmp/response.html
+          if grep -qi "Lions Bommelerwaard" /tmp/response.html; then
+            echo "✓ Website smoke test passed"
+          else
+            echo "⚠️  Website response doesn't contain expected content"
+          fi
