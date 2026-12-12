@@ -64,11 +64,10 @@ jobs:
       # lionsbommelerwaard.nl itself is still served by old host, so test the SmarterASP.NET temporary
       # address of the /lionsbommelerwaard/ folder (the same host the email API deploy tests).
       - name: Smoke test website at SmarterASP.NET
-        continue-on-error: true
         run: |
           echo "Testing website..."
           curl -fsSL --retry 5 --retry-delay 5 --retry-connrefused http://lionszaltbommel-001-site1.ftempurl.com/ > /tmp/response.html
-          if grep -qi "Samen zetten we ons in" /tmp/response.html; then
+          if grep -qi "Lionsclub De Bommelerwaard" /tmp/response.html; then
             echo "✓ Website smoke test passed"
           else
             echo "⚠️  Website response doesn't contain expected content"
