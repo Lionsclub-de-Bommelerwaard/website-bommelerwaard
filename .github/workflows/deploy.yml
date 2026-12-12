@@ -68,7 +68,7 @@ jobs:
         run: |
           echo "Testing website..."
           curl -fsSLk --retry 5 --retry-delay 5 --retry-connrefused https://lionszaltbommel-001-site1.htempurl.com/ > /tmp/response.html
-          if grep -qi "Lions Bommelerwaard" /tmp/response.html; then
+          if grep -qi "Samen zetten we ons in" /tmp/response.html; then
             echo "✓ Website smoke test passed"
           else
             echo "⚠️  Website response doesn't contain expected content"
