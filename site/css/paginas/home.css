@@ -72,3 +72,17 @@
 #dc-root .st-home-kop-3 { margin: 0; font-size: 44px; line-height: 1.1; }
 #dc-root .st-home-blok-25 { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 24px; }
 #dc-root .st-home-marquee-1 { overflow: hidden; padding: 8px 0; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%); }
+
+/* Actiebanner generatoren Oekraïne boven het eerstvolgende evenement */
+#dc-root .st-home-links-1 { flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+#dc-root .st-home-links-1 .st-home-act-1 { flex: 1 1 auto; }
+#dc-root .st-home-links-1 .st-home-beeld-2 { min-height: 200px; }
+#dc-root .st-home-links-1 .st-home-blok-6 { padding: 24px 28px; gap: 8px; }
+#dc-root .st-home-links-1 .st-alg-kop-5 { font-size: 28px; }
+#dc-root .st-home-actie-1 { display: flex; flex-wrap: wrap; border-radius: 20px; overflow: hidden; text-decoration: none; }
+#dc-root .st-home-actie-blauw { flex: 3 1 300px; min-width: 0; background: #0057B7; color: #FFFFFF; padding: 18px 24px; display: flex; flex-direction: column; gap: 2px; }
+#dc-root .st-home-actie-label { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #FFD700; }
+#dc-root .st-home-actie-titel { font-family: 'Helvetica Neue Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.15; }
+#dc-root .st-home-actie-tekst { font-size: 15px; color: #DCE8F8; }
+#dc-root .st-home-actie-geel { flex: 1 1 220px; background: #FFD700; display: flex; align-items: center; justify-content: center; padding: 16px 20px; }
+#dc-root .st-home-actie-knop { padding: 12px 20px; border-radius: 999px; background: #00338D; color: #FFFFFF; font-weight: 700; white-space: nowrap; }
