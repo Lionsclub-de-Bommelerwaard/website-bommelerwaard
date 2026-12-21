@@ -13,7 +13,7 @@
 #dc-root .st-kacheltjes-oekraine-beeld-1 { flex: 1.2 1 440px; min-width: 0; width: 100%; height: 420px; object-fit: cover; object-position: 45% 50%; border-radius: 20px; display: block; }
 #dc-root .st-kacheltjes-oekraine-blok-1 { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
 #dc-root .st-kacheltjes-oekraine-blok-2 { flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
-#dc-root .st-kacheltjes-oekraine-blok-3 { background: #FFFFFF; border: 1px solid #D6DDEA; border-radius: 18px; padding: 24px; display: flex; align-items: center; gap: 20px; }
+#dc-root .st-kacheltjes-oekraine-blok-3 { background: #FFFFFF; border: 1px solid #D6DDEA; border-radius: 18px; padding: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; }
 #dc-root .st-kacheltjes-oekraine-blok-4 { font-family: 'Helvetica Neue Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 56px; line-height: 1; color: #00338D; }
 #dc-root .st-kacheltjes-oekraine-blok-5 { color: #55565A; }
 #dc-root .st-kacheltjes-oekraine-blok-6 { height: 140px; border-radius: 18px; overflow: hidden; }
@@ -36,3 +36,30 @@
 #dc-root .st-kacheltjes-oekraine-alinea-2 { margin: 0; color: #13203F; font-size: 16px; }
 #dc-root .st-kacheltjes-oekraine-nadruk-1 { white-space: nowrap; }
 #dc-root .st-kacheltjes-oekraine-alinea-3 { margin: 0; color: #55565A; max-width: 680px; }
+
+/* Voortgangsbalk generatoractie (zelfde stijl als de actiebanner op de homepage) */
+#dc-root .st-kacheltjes-oekraine-blok-5 { flex: 1 1 160px; }
+#dc-root .st-kacheltjes-oekraine-balk { flex: 1 1 100%; height: 12px; border-radius: 999px; background: #0057B7; overflow: hidden; }
+#dc-root .st-kacheltjes-oekraine-vulling { display: block; height: 100%; min-width: 12px; border-radius: 999px; background: #FFD700; }
+
+/* Paneel: de Lions verdubbelen de eerste donaties */
+#dc-root .st-kacheltjes-oekraine-sectie-x2 { max-width: 1200px; margin: 0 auto; padding: 8px 24px 32px; }
+#dc-root .st-kacheltjes-oekraine-x2 { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; padding: 28px 32px; border-radius: 22px; background: #FFD700; border: 3px solid #0057B7; box-shadow: 0 12px 28px rgba(0, 51, 141, 0.14); }
+#dc-root .st-kacheltjes-oekraine-x2-badge { flex: none; width: 112px; height: 112px; border-radius: 50%; background: #0057B7; color: #FFD700; display: flex; align-items: center; justify-content: center; font-family: 'Helvetica Neue Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 52px; line-height: 1; transform: rotate(-8deg); box-shadow: 0 8px 18px rgba(0, 51, 141, 0.3); }
+#dc-root .st-kacheltjes-oekraine-x2-tekst { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+#dc-root .st-kacheltjes-oekraine-x2-label { font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #00338D; }
+#dc-root .st-kacheltjes-oekraine-x2-kop { margin: 0; font-size: 34px; line-height: 1.1; color: #00338D; }
+#dc-root .st-kacheltjes-oekraine-x2-alinea { margin: 0; color: #13203F; font-size: 17px; }
+#dc-root .st-kacheltjes-oekraine-x2-knop { flex: none; padding: 14px 24px; border-radius: 999px; background: #00338D; color: #FFFFFF; text-decoration: none; font-weight: 700; }
+#dc-root .st-kacheltjes-oekraine-x2-knop:hover { background: #1A4AA3; }
+@media (max-width: 600px) {
+  #dc-root .st-kacheltjes-oekraine-x2 { padding: 24px 20px; }
+  #dc-root .st-kacheltjes-oekraine-x2-badge { width: 84px; height: 84px; font-size: 40px; }
+  #dc-root .st-kacheltjes-oekraine-x2-kop { font-size: 28px; }
+  #dc-root .st-kacheltjes-oekraine-x2-knop { flex: 1 1 100%; text-align: center; }
+}
+
+/* Grapje: de ×2-cirkel tolt rond zolang de muis erop staat en springt terug bij loslaten */
+@keyframes lb-x2-tollen { from { transform: rotate(-8deg); } to { transform: rotate(352deg); } }
+#dc-root .st-kacheltjes-oekraine-x2-badge:hover { animation: lb-x2-tollen 0.5s linear infinite; }
+@media (prefers-reduced-motion: reduce) { #dc-root .st-kacheltjes-oekraine-x2-badge:hover { animation: none; } }
