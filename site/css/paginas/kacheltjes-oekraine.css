@@ -13,7 +13,7 @@
 #dc-root .st-kacheltjes-oekraine-beeld-1 { flex: 1.2 1 440px; min-width: 0; width: 100%; height: 420px; object-fit: cover; object-position: 45% 50%; border-radius: 20px; display: block; }
 #dc-root .st-kacheltjes-oekraine-blok-1 { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
 #dc-root .st-kacheltjes-oekraine-blok-2 { flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
-#dc-root .st-kacheltjes-oekraine-blok-3 { background: #FFFFFF; border: 1px solid #D6DDEA; border-radius: 18px; padding: 24px; display: flex; align-items: center; gap: 20px; }
+#dc-root .st-kacheltjes-oekraine-blok-3 { background: #FFFFFF; border: 1px solid #D6DDEA; border-radius: 18px; padding: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; }
 #dc-root .st-kacheltjes-oekraine-blok-4 { font-family: 'Helvetica Neue Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 56px; line-height: 1; color: #00338D; }
 #dc-root .st-kacheltjes-oekraine-blok-5 { color: #55565A; }
 #dc-root .st-kacheltjes-oekraine-blok-6 { height: 140px; border-radius: 18px; overflow: hidden; }
@@ -36,3 +36,8 @@
 #dc-root .st-kacheltjes-oekraine-alinea-2 { margin: 0; color: #13203F; font-size: 16px; }
 #dc-root .st-kacheltjes-oekraine-nadruk-1 { white-space: nowrap; }
 #dc-root .st-kacheltjes-oekraine-alinea-3 { margin: 0; color: #55565A; max-width: 680px; }
+
+/* Voortgangsbalk generatoractie (zelfde stijl als de actiebanner op de homepage) */
+#dc-root .st-kacheltjes-oekraine-blok-5 { flex: 1 1 160px; }
+#dc-root .st-kacheltjes-oekraine-balk { flex: 1 1 100%; height: 12px; border-radius: 999px; background: #0057B7; overflow: hidden; }
+#dc-root .st-kacheltjes-oekraine-vulling { display: block; height: 100%; min-width: 12px; border-radius: 999px; background: #FFD700; }
