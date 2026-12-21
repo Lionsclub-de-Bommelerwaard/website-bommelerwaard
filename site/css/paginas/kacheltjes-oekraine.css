@@ -58,3 +58,8 @@
   #dc-root .st-kacheltjes-oekraine-x2-kop { font-size: 28px; }
   #dc-root .st-kacheltjes-oekraine-x2-knop { flex: 1 1 100%; text-align: center; }
 }
+
+/* Grapje: de ×2-cirkel tolt rond zolang de muis erop staat en springt terug bij loslaten */
+@keyframes lb-x2-tollen { from { transform: rotate(-8deg); } to { transform: rotate(352deg); } }
+#dc-root .st-kacheltjes-oekraine-x2-badge:hover { animation: lb-x2-tollen 0.5s linear infinite; }
+@media (prefers-reduced-motion: reduce) { #dc-root .st-kacheltjes-oekraine-x2-badge:hover { animation: none; } }
