@@ -10,7 +10,7 @@
 #dc-root .st-kacheltjes-oekraine-tekst-3 { width: 18px; height: 12px; border-radius: 2px; overflow: hidden; display: flex; flex-direction: column; }
 #dc-root .st-kacheltjes-oekraine-tekst-4 { flex: 1; background: #0057B7; }
 #dc-root .st-kacheltjes-oekraine-tekst-5 { flex: 1; background: #FFD700; }
-#dc-root .st-kacheltjes-oekraine-beeld-1 { flex: 1.2 1 440px; min-width: 0; width: 100%; height: 420px; object-fit: cover; object-position: 45% 50%; border-radius: 20px; display: block; }
+#dc-root .st-kacheltjes-oekraine-beeld-1 { flex: 1.2 1 440px; min-width: 0; width: 100%; height: 420px; object-fit: cover; object-position: 50% 30%; border-radius: 20px; display: block; }
 #dc-root .st-kacheltjes-oekraine-blok-1 { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
 #dc-root .st-kacheltjes-oekraine-blok-2 { flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
 #dc-root .st-kacheltjes-oekraine-blok-3 { background: #FFFFFF; border: 1px solid #D6DDEA; border-radius: 18px; padding: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; }
@@ -63,3 +63,13 @@
 @keyframes lb-x2-tollen { from { transform: rotate(-8deg); } to { transform: rotate(352deg); } }
 #dc-root .st-kacheltjes-oekraine-x2-badge:hover { animation: lb-x2-tollen 0.5s linear infinite; }
 @media (prefers-reduced-motion: reduce) { #dc-root .st-kacheltjes-oekraine-x2-badge:hover { animation: none; } }
+
+/* Geboortepakketten: kaart met zorgposten, inhoud van de tas */
+#dc-root .st-kacheltjes-oekraine-kaart { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+#dc-root .st-kacheltjes-oekraine-kaart-beeld { width: 100%; height: auto; aspect-ratio: 863 / 583; border-radius: 18px; display: block; box-shadow: 0 6px 24px rgba(19, 32, 63, 0.12); }
+#dc-root .st-kacheltjes-oekraine-bijschrift { font-size: 15px; font-style: italic; line-height: 1.45; color: #55565A; }
+#dc-root .st-kacheltjes-oekraine-lijst { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+#dc-root .st-kacheltjes-oekraine-lijst li { position: relative; padding-left: 30px; color: #13203F; font-size: 17px; line-height: 1.45; }
+#dc-root .st-kacheltjes-oekraine-lijst li::before { content: ""; position: absolute; left: 0; top: 4px; width: 18px; height: 18px; border-radius: 50%; background: #FFD700; box-shadow: inset 0 0 0 4px #0057B7; }
+#dc-root .st-kacheltjes-oekraine-tas { flex: 0 1 380px; min-width: 0; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+#dc-root .st-kacheltjes-oekraine-tas-beeld { width: 100%; height: auto; aspect-ratio: 487 / 687; object-fit: cover; border-radius: 18px; display: block; box-shadow: 0 6px 24px rgba(19, 32, 63, 0.12); }
