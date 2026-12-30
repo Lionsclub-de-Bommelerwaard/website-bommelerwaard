@@ -9,6 +9,6 @@
  */
 window.LIONS_FORMS = {
   formsUrl: '',
-  recaptchaSiteKey: '',
+  recaptchaSiteKey: '6LeKy1QuAAAAAN54TN-I8B9D-5AALbfR_jHl4Bqj',
   fallbackEmail: 'contact@lionsbommelerwaard.nl'
 };

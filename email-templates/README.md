@@ -14,6 +14,7 @@ Ze worden niet met de website meegepubliceerd.
 | `lionssponsoring` | `/koekeloeretoere/sponsoring/` |
 
 `{formulier}.json` is de mail aan de club, `{formulier}.confirmation.json` de bevestiging aan de inzender.
+Afzender en ontvanger zijn `info@lionsbommelerwaard.nl`; die mailbox moet dus via SMTP kunnen versturen.
 
 De namen hebben geen koppelteken: ze zijn ook de actie van reCAPTCHA v3, en die staat geen koppeltekens toe.
 
