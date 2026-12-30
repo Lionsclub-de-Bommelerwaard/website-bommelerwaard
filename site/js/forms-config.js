@@ -8,7 +8,7 @@
  *   Leeg = geen reCAPTCHA. De geheime sleutel hoort alleen bij de API (RECAPTCHA_SECRET), nooit hier.
  */
 window.LIONS_FORMS = {
-  formsUrl: '',
+  formsUrl: 'https://nodorumsolutio.com/api/email-server/api/forms',
   recaptchaSiteKey: '6LeKy1QuAAAAAN54TN-I8B9D-5AALbfR_jHl4Bqj',
   fallbackEmail: 'contact@lionsbommelerwaard.nl'
 };
