@@ -1,36 +1,83 @@
 /*
- * forms.js — verstuurt de formulieren uit het ontwerp naar een formulierverwerker.
+ * forms.js — verstuurt de formulieren als JSON naar de e-mail-API (zie forms-config.js).
  *
- * Het ontwerp toont na verzenden alleen een bedankmelding. Dit script stuurt de ingevulde
- * gegevens eerst naar het adres in window.LIONS_FORMS.endpoint (zie forms-config.js) en toont
- * pas daarna de bedankmelding uit het ontwerp. Zonder endpoint gedraagt het zich als het ontwerp.
+ * De runtime roept DC.onSubmit aan nadat de browser de verplichte velden heeft gecontroleerd.
+ * Pas als de API het bericht heeft geaccepteerd, toont done() de bedankmelding van de pagina.
+ * Lukt het niet, dan blijft het formulier ingevuld staan met een melding in [data-form-note].
  */
 (function () {
   'use strict';
   var cfg = window.LIONS_FORMS || {};
+  var email = cfg.fallbackEmail || 'contact@lionsbommelerwaard.nl';
+  var TEKST = {
+    bezig: 'Bezig met versturen…',
+    limiet: 'Het maximale aantal berichten voor nu is bereikt. Probeer het later opnieuw of mail naar ' + email + '.',
+    fout: 'Het versturen is niet gelukt. Probeer het later opnieuw of mail naar ' + email + '.',
+    uit: 'Online versturen kan op dit moment niet. Mail naar ' + email + '.'
+  };
+
+  if (cfg.formsUrl && window.LBFormProtection && document.querySelector('form[data-form]')) {
+    window.LBFormProtection.init(cfg.recaptchaSiteKey);
+  }
+
+  function toonMelding(form, tekst, isFout) {
+    var note = form.querySelector('[data-form-note]');
+    if (!note) return;
+    note.textContent = '';
+    if (!tekst) return;
+    var span = document.createElement('span');
+    if (isFout) span.className = 'lb-form-fout';
+    span.textContent = tekst;
+    note.appendChild(span);
+  }
+
+  function zetBezig(form, bezig) {
+    var btn = form.querySelector('[type="submit"]');
+    if (!btn) return;
+    btn.disabled = bezig;
+    if (bezig) btn.setAttribute('aria-busy', 'true'); else btn.removeAttribute('aria-busy');
+  }
 
   window.DC = window.DC || {};
   window.DC.onSubmit = function (form, component, done) {
-    if (!cfg.endpoint) {
-      if (window.console) console.warn('[forms] Geen endpoint ingesteld in forms-config.js; formulier niet verstuurd.');
-      done();
+    if (form.lbBezig) return;
+    if (!cfg.formsUrl) {
+      console.warn('[forms] Geen formsUrl in forms-config.js; formulier niet verstuurd.');
+      toonMelding(form, TEKST.uit, true);
       return;
     }
-    var data = new FormData(form);
-    data.append('_pagina', document.title);
-    data.append('_url', location.href);
-    var heading = form.closest('section') && form.closest('section').querySelector('h2');
-    if (heading) data.append('_formulier', heading.textContent.trim());
-    if (component && component.state && component.state.topic) data.append('_onderwerp', component.state.topic);
 
-    var btn = form.querySelector('[type="submit"]');
-    if (btn) { btn.disabled = true; btn.setAttribute('aria-busy', 'true'); }
+    var naam = form.getAttribute('data-form');
+    var data = Object.fromEntries(new FormData(form));
+    form.lbBezig = true;
+    zetBezig(form, true);
+    toonMelding(form, TEKST.bezig, false);
 
-    fetch(cfg.endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); done(); })
-      .catch(function () {
-        if (btn) { btn.disabled = false; btn.removeAttribute('aria-busy'); }
-        alert('Het versturen is helaas niet gelukt. Probeer het later opnieuw of mail naar ' + (cfg.fallbackEmail || 'contact@lionsbommelerwaard.nl') + '.');
+    window.LBFormProtection.add(data, { action: naam, siteKey: cfg.recaptchaSiteKey })
+      .then(function (compleet) {
+        return fetch(cfg.formsUrl + '/' + naam, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(compleet)
+        });
+      })
+      .then(function (response) {
+        if (response.ok) return;
+        var error = new Error('HTTP ' + response.status);
+        error.status = response.status;
+        throw error;
+      })
+      .then(function () {
+        toonMelding(form, '', false);
+        done();
+      })
+      .catch(function (error) {
+        console.error('[forms]', error);
+        toonMelding(form, error.status === 429 ? TEKST.limiet : TEKST.fout, true);
+      })
+      .then(function () {
+        form.lbBezig = false;
+        zetBezig(form, false);
       });
   };
 })();

@@ -20,12 +20,13 @@
 <link rel="stylesheet" href="/css/basis.css?v=1">
 <link rel="stylesheet" href="/css/kop.css?v=1">
 <link rel="stylesheet" href="/css/voet.css?v=1">
-<link rel="stylesheet" href="/css/componenten.css?v=1">
+<link rel="stylesheet" href="/css/componenten.css?v=2">
 <link rel="stylesheet" href="/css/paginas/koekeloeretoere.css?v=1">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="msapplication-TileImage" content="/mstile-270.png">
+<noscript><style>form[data-form] { display: none !important; }</style></noscript>
 </head>
 <body>
 <div id="dc-root"><div class="st-alg-blok-1">
@@ -185,18 +186,27 @@
 </div>
 <div id="inschrijven" class="st-alg-blok-49">
 
-<form data-dc-submit="2" class="st-alg-formulier-1">
+<noscript data-dc-keep><p class="lb-form-melding">Dit formulier werkt alleen met JavaScript. Mail naar <a href="mailto:contact@lionsbommelerwaard.nl">contact@lionsbommelerwaard.nl</a>.</p></noscript>
+<form data-form="lionskoekeloeretoere" data-dc-submit="2" class="st-alg-formulier-1">
+<input type="hidden" name="persons" value="2 personen">
+<input type="hidden" name="children" value="">
+<input type="hidden" name="donation" value="">
+<input type="hidden" name="packages" value="">
+<input type="hidden" name="total" value="€ 170">
+<input type="hidden" name="pay_by_invoice" value="">
+<input type="hidden" name="pay_by_transfer" value="ja">
+<div class="lb-form-hp" aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden"><label>Website<input type="text" name="hp_website" tabindex="-1" autocomplete="off"></label></div>
 <div><h3 class="st-alg-subkop-4">Inschrijfformulier</h3><p class="st-alg-alinea-1">Deelname kost € 85 per persoon all-in, kinderen onder de 10 jaar betalen de helft. Een inschrijving is voor bestuurder en bijrijder/kaartlezer (2 personen); extra inzittenden tel je hieronder op.</p></div>
 
 <fieldset class="st-alg-groep-1">
 <legend class="st-alg-groepkop-1">1. Jullie auto</legend>
 <div class="st-alg-blok-8">
-<label class="st-alg-label-1"><span>Naam bestuurder <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="naam-bestuurder" type="text" required autocomplete="name" class="st-alg-veld-1"></label>
-<label class="st-alg-label-1"><span>Naam bijrijder / kaartlezer <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="naam-bijrijder-kaartlezer" type="text" required class="st-alg-veld-1"></label>
-<label class="st-alg-label-1"><span>E-mailadres <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="e-mailadres" type="email" required autocomplete="email" class="st-alg-veld-1"></label>
-<label class="st-alg-label-1"><span>Mobiel nummer <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="mobiel-nummer" type="tel" required autocomplete="tel" inputmode="tel" placeholder="06 " class="st-alg-veld-1"></label>
-<label class="st-alg-label-1">Merk en type auto<input name="merk-en-type-auto" type="text" class="st-alg-veld-1"></label>
-<label class="st-alg-label-1"><span>Kenteken <span class="st-alg-tekst-11">(optioneel)</span></span><input name="kenteken" type="text" autocomplete="off" class="st-koekeloeretoere-veld-1"></label>
+<label class="st-alg-label-1"><span>Naam bestuurder <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="from_name" type="text" required autocomplete="name" class="st-alg-veld-1"></label>
+<label class="st-alg-label-1"><span>Naam bijrijder / kaartlezer <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="co_driver" type="text" required class="st-alg-veld-1"></label>
+<label class="st-alg-label-1"><span>E-mailadres <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="reply_to" type="email" required autocomplete="email" class="st-alg-veld-1"></label>
+<label class="st-alg-label-1"><span>Mobiel nummer <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="06 " class="st-alg-veld-1"></label>
+<label class="st-alg-label-1">Merk en type auto<input name="car" type="text" class="st-alg-veld-1"></label>
+<label class="st-alg-label-1"><span>Kenteken <span class="st-alg-tekst-11">(optioneel)</span></span><input name="license_plate" type="text" autocomplete="off" class="st-koekeloeretoere-veld-1"></label>
 <div class="st-alg-label-1"><span id="lbl-pers">Extra volwassenen in de auto <span class="st-alg-tekst-11">(naast bestuurder en bijrijder)</span></span>
 <div role="group" aria-labelledby="lbl-pers" class="st-koekeloeretoere-blok-14">
 <button type="button" data-dc-click="3" aria-label="Eén extra volwassene minder" class="lb-topic st-koekeloeretoere-topic-1">−</button>
@@ -211,7 +221,7 @@
 <button type="button" data-dc-click="6" aria-label="Eén kind meer" class="lb-topic st-koekeloeretoere-topic-1">+</button>
 <span class="st-alg-tekst-11">× € 42,50</span>
 </div></div>
-<label class="st-alg-label-3"><span>Hoe heb je van de Koekeloeretoere gehoord? <span class="st-alg-tekst-11">(optioneel)</span></span><select name="hoe-heb-je-van-de" class="st-koekeloeretoere-veld-2"><option value="">Maak een keuze</option><option>Social media</option><option>Google</option><option>Mond-tot-mondreclame</option><option>Via iemand die ik ken</option><option>Ik heb eerder meegedaan</option><option>Anders</option></select></label>
+<label class="st-alg-label-3"><span>Hoe heb je van de Koekeloeretoere gehoord? <span class="st-alg-tekst-11">(optioneel)</span></span><select name="referral" class="st-koekeloeretoere-veld-2"><option value="">Maak een keuze</option><option>Social media</option><option>Google</option><option>Mond-tot-mondreclame</option><option>Via iemand die ik ken</option><option>Ik heb eerder meegedaan</option><option>Anders</option></select></label>
 </div>
 </fieldset>
 
@@ -236,14 +246,14 @@
 
 <fieldset class="st-alg-groep-1">
 <legend class="st-alg-groepkop-1">3. Ook sponsoren met je bedrijf? <span class="st-alg-tekst-11">(optioneel)</span></legend>
-<label style="display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; border-radius: 14px; border: 2px solid #F3D97A; background: #FFFFFF; cursor: pointer"><input name="ja-ik-wil-ook-sponsoren" type="checkbox" data-dc-change="12" aria-controls="sponsoropties" class="st-koekeloeretoere-veld-3"><span><strong>Ja, ik wil ook sponsoren met mijn bedrijf</strong><br><span class="st-alg-tekst-2">Rij je mee namens een bedrijf? Dan kun je direct een sponsorpakket kiezen.</span></span></label>
+<label style="display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; border-radius: 14px; border: 2px solid #F3D97A; background: #FFFFFF; cursor: pointer"><input type="checkbox" data-dc-change="12" aria-controls="sponsoropties" class="st-koekeloeretoere-veld-3"><span><strong>Ja, ik wil ook sponsoren met mijn bedrijf</strong><br><span class="st-alg-tekst-2">Rij je mee namens een bedrijf? Dan kun je direct een sponsorpakket kiezen.</span></span></label>
 
 </fieldset>
 
 <fieldset class="st-alg-groep-1">
 <legend class="st-alg-groepkop-1">4. Factuur</legend>
 
-<label style="display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; border-radius: 14px; border: 2px solid #F3D97A; background: #FFFFFF; cursor: pointer"><input name="ik-wil-een-factuur-op" type="checkbox" data-dc-change="13" class="st-koekeloeretoere-veld-3"><span><strong>Ik wil een factuur op naam van mijn bedrijf</strong><br><span class="st-alg-tekst-2">Op de factuur staan de deelname en een eventuele extra donatie.</span></span></label>
+<label style="display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; border-radius: 14px; border: 2px solid #F3D97A; background: #FFFFFF; cursor: pointer"><input type="checkbox" data-dc-change="13" class="st-koekeloeretoere-veld-3"><span><strong>Ik wil een factuur op naam van mijn bedrijf</strong><br><span class="st-alg-tekst-2">Op de factuur staan de deelname en een eventuele extra donatie.</span></span></label>
 
 
 
@@ -257,11 +267,12 @@
 <div class="st-koekeloeretoere-blok-21"><span class="st-alg-agenda-title-1">Totaal</span><span class="st-alg-tekst-26">€ 170</span></div>
 </div>
 
-<label class="st-alg-label-2"><input name="ik-ga-akkoord-dat-lionsclub" type="checkbox" required class="st-alg-veld-4"><span>Ik ga akkoord dat Lionsclub De Bommelerwaard mijn gegevens gebruikt voor deze inschrijving, zoals beschreven in de <a href="/privacy/" class="st-alg-agenda-title-1">privacyverklaring</a>.</span></label>
+<label class="st-alg-label-2"><input name="consent" type="checkbox" value="ja" required class="st-alg-veld-4"><span>Ik ga akkoord dat Lionsclub De Bommelerwaard mijn gegevens gebruikt voor deze inschrijving, zoals beschreven in de <a href="/privacy/" class="st-alg-agenda-title-1">privacyverklaring</a>.</span></label>
 
 <div class="st-alg-blok-9">
 <button type="submit" class="lb-btn lb-btn--blue st-alg-btn-2">Inschrijving versturen</button>
 <span class="st-alg-tekst-2"><span aria-hidden="true" class="st-alg-tekst-10">*</span> verplicht veld</span>
+<p data-form-note data-dc-keep role="status" class="lb-form-melding"></p>
 </div>
 
 <p class="st-alg-alinea-11">Je inschrijving is definitief na betaling van € 170 op NL89 RABO 0930 0121 43 t.n.v. Lionsclub De Bommelerwaard, o.v.v. Toertocht Lions 2027 en je naam.</p>
@@ -679,18 +690,27 @@
 </div>
 <div id="inschrijven" class="st-alg-blok-49">
 <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
-<form onSubmit="{{ submit }}" class="st-alg-formulier-1">
+<noscript data-dc-keep><p class="lb-form-melding">Dit formulier werkt alleen met JavaScript. Mail naar <a href="mailto:contact@lionsbommelerwaard.nl">contact@lionsbommelerwaard.nl</a>.</p></noscript>
+<form data-form="lionskoekeloeretoere" onSubmit="{{ submit }}" class="st-alg-formulier-1">
+<input type="hidden" name="persons" value="{{ persLabel }}">
+<input type="hidden" name="children" value="{{ kidsVal }}">
+<input type="hidden" name="donation" value="{{ giftVal }}">
+<input type="hidden" name="packages" value="{{ packagesVal }}">
+<input type="hidden" name="total" value="{{ totalTxt }}">
+<input type="hidden" name="pay_by_invoice" value="{{ invoiceVal }}">
+<input type="hidden" name="pay_by_transfer" value="{{ transferVal }}">
+<div class="lb-form-hp" aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden"><label>Website<input type="text" name="hp_website" tabindex="-1" autocomplete="off"></label></div>
 <div><h3 class="st-alg-subkop-4">Inschrijfformulier</h3><p class="st-alg-alinea-1">Deelname kost € 85 per persoon all-in, kinderen onder de 10 jaar betalen de helft. Een inschrijving is voor bestuurder en bijrijder/kaartlezer (2 personen); extra inzittenden tel je hieronder op.</p></div>
 
 <fieldset class="st-alg-groep-1">
 <legend class="st-alg-groepkop-1">1. Jullie auto</legend>
 <div class="st-alg-blok-8">
-<label class="st-alg-label-1"><span>Naam bestuurder <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="naam-bestuurder" type="text" required autocomplete="name" class="st-alg-veld-1"></label>
-<label class="st-alg-label-1"><span>Naam bijrijder / kaartlezer <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="naam-bijrijder-kaartlezer" type="text" required class="st-alg-veld-1"></label>
-<label class="st-alg-label-1"><span>E-mailadres <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="e-mailadres" type="email" required autocomplete="email" class="st-alg-veld-1"></label>
-<label class="st-alg-label-1"><span>Mobiel nummer <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="mobiel-nummer" type="tel" required autocomplete="tel" inputmode="tel" placeholder="06 " class="st-alg-veld-1"></label>
-<label class="st-alg-label-1">Merk en type auto<input name="merk-en-type-auto" type="text" class="st-alg-veld-1"></label>
-<label class="st-alg-label-1"><span>Kenteken <span class="st-alg-tekst-11">(optioneel)</span></span><input name="kenteken" type="text" autocomplete="off" class="st-koekeloeretoere-veld-1"></label>
+<label class="st-alg-label-1"><span>Naam bestuurder <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="from_name" type="text" required autocomplete="name" class="st-alg-veld-1"></label>
+<label class="st-alg-label-1"><span>Naam bijrijder / kaartlezer <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="co_driver" type="text" required class="st-alg-veld-1"></label>
+<label class="st-alg-label-1"><span>E-mailadres <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="reply_to" type="email" required autocomplete="email" class="st-alg-veld-1"></label>
+<label class="st-alg-label-1"><span>Mobiel nummer <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="06 " class="st-alg-veld-1"></label>
+<label class="st-alg-label-1">Merk en type auto<input name="car" type="text" class="st-alg-veld-1"></label>
+<label class="st-alg-label-1"><span>Kenteken <span class="st-alg-tekst-11">(optioneel)</span></span><input name="license_plate" type="text" autocomplete="off" class="st-koekeloeretoere-veld-1"></label>
 <div class="st-alg-label-1"><span id="lbl-pers">Extra volwassenen in de auto <span class="st-alg-tekst-11">(naast bestuurder en bijrijder)</span></span>
 <div role="group" aria-labelledby="lbl-pers" class="st-koekeloeretoere-blok-14">
 <button type="button" onClick="{{ minPers }}" aria-label="Eén extra volwassene minder" class="lb-topic st-koekeloeretoere-topic-1">−</button>
@@ -705,7 +725,7 @@
 <button type="button" onClick="{{ plusKids }}" aria-label="Eén kind meer" class="lb-topic st-koekeloeretoere-topic-1">+</button>
 <span class="st-alg-tekst-11">× € 42,50</span>
 </div></div>
-<label class="st-alg-label-3"><span>Hoe heb je van de Koekeloeretoere gehoord? <span class="st-alg-tekst-11">(optioneel)</span></span><select name="hoe-heb-je-van-de" class="st-koekeloeretoere-veld-2"><option value="">Maak een keuze</option><option>Social media</option><option>Google</option><option>Mond-tot-mondreclame</option><option>Via iemand die ik ken</option><option>Ik heb eerder meegedaan</option><option>Anders</option></select></label>
+<label class="st-alg-label-3"><span>Hoe heb je van de Koekeloeretoere gehoord? <span class="st-alg-tekst-11">(optioneel)</span></span><select name="referral" class="st-koekeloeretoere-veld-2"><option value="">Maak een keuze</option><option>Social media</option><option>Google</option><option>Mond-tot-mondreclame</option><option>Via iemand die ik ken</option><option>Ik heb eerder meegedaan</option><option>Anders</option></select></label>
 </div>
 </fieldset>
 
@@ -718,19 +738,19 @@
 </sc-for>
 </div>
 <sc-if value="{{ giftOther }}" hint-placeholder-val="{{ false }}">
-<label class="st-koekeloeretoere-label-1">Ander bedrag in euro<input name="ander-bedrag-in-euro" type="number" min="1" step="1" inputmode="numeric" value="{{ giftOtherVal }}" onInput="{{ setGiftOther }}" class="st-alg-veld-1"></label>
+<label class="st-koekeloeretoere-label-1">Ander bedrag in euro<input type="number" min="1" step="1" inputmode="numeric" value="{{ giftOtherVal }}" onInput="{{ setGiftOther }}" class="st-alg-veld-1"></label>
 </sc-if>
 </fieldset>
 
 <fieldset class="st-alg-groep-1">
 <legend class="st-alg-groepkop-1">3. Ook sponsoren met je bedrijf? <span class="st-alg-tekst-11">(optioneel)</span></legend>
-<label style="display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; border-radius: 14px; border: 2px solid {{ wantBorder }}; background: #FFFFFF; cursor: pointer"><input name="ja-ik-wil-ook-sponsoren" type="checkbox" checked="{{ wantSp }}" onChange="{{ toggleWant }}" aria-controls="sponsoropties" class="st-koekeloeretoere-veld-3"><span><strong>Ja, ik wil ook sponsoren met mijn bedrijf</strong><br><span class="st-alg-tekst-2">Rij je mee namens een bedrijf? Dan kun je direct een sponsorpakket kiezen.</span></span></label>
+<label style="display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; border-radius: 14px; border: 2px solid {{ wantBorder }}; background: #FFFFFF; cursor: pointer"><input type="checkbox" checked="{{ wantSp }}" onChange="{{ toggleWant }}" aria-controls="sponsoropties" class="st-koekeloeretoere-veld-3"><span><strong>Ja, ik wil ook sponsoren met mijn bedrijf</strong><br><span class="st-alg-tekst-2">Rij je mee namens een bedrijf? Dan kun je direct een sponsorpakket kiezen.</span></span></label>
 <sc-if value="{{ wantSp }}" hint-placeholder-val="{{ false }}">
 <div id="sponsoropties" class="st-koekeloeretoere-blok-15">
 <p class="st-koekeloeretoere-alinea-2">Kies een of meer pakketten. Sponsoring en deelname komen samen op één factuur op naam van je bedrijf. <a href="/koekeloeretoere/sponsoring/#pakketten" class="st-alg-agenda-title-1">Bekijk wat elk pakket inhoudt</a></p>
 <div class="st-koekeloeretoere-blok-16">
 <sc-for list="{{ spons }}" as="c" hint-placeholder-count="6">
-<label style="{{ c.style }}"><input name="{{ c.name }}" type="checkbox" checked="{{ c.on }}" onChange="{{ c.toggle }}" class="st-alg-veld-5"><span class="st-alg-tekst-24">{{ c.name }}</span><span class="st-alg-tekst-25">{{ c.price }}</span></label>
+<label style="{{ c.style }}"><input type="checkbox" checked="{{ c.on }}" onChange="{{ c.toggle }}" class="st-alg-veld-5"><span class="st-alg-tekst-24">{{ c.name }}</span><span class="st-alg-tekst-25">{{ c.price }}</span></label>
 </sc-for>
 </div>
 </div>
@@ -740,19 +760,19 @@
 <fieldset class="st-alg-groep-1">
 <legend class="st-alg-groepkop-1">4. Factuur</legend>
 <sc-if value="{{ invoiceFree }}" hint-placeholder-val="{{ true }}">
-<label style="display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; border-radius: 14px; border: 2px solid {{ invBorder }}; background: {{ invBg }}; cursor: pointer"><input name="ik-wil-een-factuur-op" type="checkbox" checked="{{ invoice }}" onChange="{{ toggleInvoice }}" class="st-koekeloeretoere-veld-3"><span><strong>Ik wil een factuur op naam van mijn bedrijf</strong><br><span class="st-alg-tekst-2">Op de factuur staan de deelname en een eventuele extra donatie.</span></span></label>
+<label style="display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; border-radius: 14px; border: 2px solid {{ invBorder }}; background: {{ invBg }}; cursor: pointer"><input type="checkbox" checked="{{ invoice }}" onChange="{{ toggleInvoice }}" class="st-koekeloeretoere-veld-3"><span><strong>Ik wil een factuur op naam van mijn bedrijf</strong><br><span class="st-alg-tekst-2">Op de factuur staan de deelname en een eventuele extra donatie.</span></span></label>
 </sc-if>
 <sc-if value="{{ invoiceForced }}" hint-placeholder-val="{{ false }}">
 <div class="st-koekeloeretoere-blok-17"><span aria-hidden="true" class="st-koekeloeretoere-tekst-3">✓</span><span><strong>Je ontvangt één factuur op naam van je bedrijf</strong><br><span class="st-alg-tekst-2">Omdat je ook sponsort, zetten we deelname, sponsoring en een eventuele extra donatie samen op één factuur.</span></span></div>
 </sc-if>
 <sc-if value="{{ invoice }}" hint-placeholder-val="{{ false }}">
 <div class="st-koekeloeretoere-blok-18">
-<label class="st-alg-label-3"><span>Bedrijfsnaam <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="bedrijfsnaam" type="text" required autocomplete="organization" class="st-alg-veld-1"></label>
-<label class="st-alg-label-3"><span>Straat en huisnummer <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="straat-en-huisnummer" type="text" required autocomplete="street-address" class="st-alg-veld-1"></label>
-<label class="st-alg-label-1"><span>Postcode <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="postcode" type="text" required autocomplete="postal-code" class="st-alg-veld-1"></label>
-<label class="st-alg-label-1"><span>Plaats <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="plaats" type="text" required autocomplete="address-level2" class="st-alg-veld-1"></label>
-<label class="st-alg-label-1"><span>E-mailadres voor de factuur <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="e-mailadres-voor-de-factuur" type="email" required class="st-alg-veld-1"></label>
-<label class="st-alg-label-1"><span>Referentie of ordernummer <span class="st-alg-tekst-11">(optioneel)</span></span><input name="referentie-of-ordernummer" type="text" class="st-alg-veld-1"></label>
+<label class="st-alg-label-3"><span>Bedrijfsnaam <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="company" type="text" required autocomplete="organization" class="st-alg-veld-1"></label>
+<label class="st-alg-label-3"><span>Straat en huisnummer <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="street" type="text" required autocomplete="street-address" class="st-alg-veld-1"></label>
+<label class="st-alg-label-1"><span>Postcode <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="postal_code" type="text" required autocomplete="postal-code" class="st-alg-veld-1"></label>
+<label class="st-alg-label-1"><span>Plaats <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="city" type="text" required autocomplete="address-level2" class="st-alg-veld-1"></label>
+<label class="st-alg-label-1"><span>E-mailadres voor de factuur <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="invoice_email" type="email" required class="st-alg-veld-1"></label>
+<label class="st-alg-label-1"><span>Referentie of ordernummer <span class="st-alg-tekst-11">(optioneel)</span></span><input name="reference" type="text" class="st-alg-veld-1"></label>
 </div>
 </sc-if>
 </fieldset>
@@ -765,11 +785,12 @@
 <div class="st-koekeloeretoere-blok-21"><span class="st-alg-agenda-title-1">{{ totalLabel }}</span><span class="st-alg-tekst-26">{{ totalTxt }}</span></div>
 </div>
 
-<label class="st-alg-label-2"><input name="ik-ga-akkoord-dat-lionsclub" type="checkbox" required class="st-alg-veld-4"><span>Ik ga akkoord dat Lionsclub De Bommelerwaard mijn gegevens gebruikt voor deze inschrijving, zoals beschreven in de <a href="/privacy/" class="st-alg-agenda-title-1">privacyverklaring</a>.</span></label>
+<label class="st-alg-label-2"><input name="consent" type="checkbox" value="ja" required class="st-alg-veld-4"><span>Ik ga akkoord dat Lionsclub De Bommelerwaard mijn gegevens gebruikt voor deze inschrijving, zoals beschreven in de <a href="/privacy/" class="st-alg-agenda-title-1">privacyverklaring</a>.</span></label>
 
 <div class="st-alg-blok-9">
 <button type="submit" class="lb-btn lb-btn--blue st-alg-btn-2">Inschrijving versturen</button>
 <span class="st-alg-tekst-2"><span aria-hidden="true" class="st-alg-tekst-10">*</span> verplicht veld</span>
+<p data-form-note data-dc-keep role="status" class="lb-form-melding"></p>
 </div>
 <sc-if value="{{ hasMain }}" hint-placeholder-val="{{ false }}"><p class="st-koekeloeretoere-alinea-3">Het hoofdsponsorschap is vanaf € 1.000. Het definitieve bedrag stemmen we samen met je af voordat de factuur verstuurd wordt.</p></sc-if>
 <p class="st-alg-alinea-11">{{ payNote }}</p>
@@ -779,7 +800,7 @@
 <div role="status" class="st-alg-blok-51">
 <span aria-hidden="true" class="st-alg-tekst-12"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#3F6E0F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
 <h3 class="st-alg-subkop-5">Bedankt voor je inschrijving!</h3>
-<p class="st-alg-alinea-4">{{ thanks }}</p>
+<p class="st-alg-alinea-4">{{ thanks }} Je ontvangt een bevestiging per mail. Zie je die niet, kijk dan ook in je spammap.</p>
 <button type="button" onClick="{{ reset }}" class="lb-btn lb-btn--ghost st-alg-btn-3">Nog een auto inschrijven</button>
 </div>
 </sc-if>
@@ -927,10 +948,11 @@
 
 </div></script>
 <script src="/js/dc-runtime.js?v=2"></script>
-<script src="/js/forms-config.js"></script>
-<script src="/js/forms.js"></script>
+<script src="/js/forms-config.js?v=2"></script>
+<script src="/js/forms-protection.js?v=1"></script>
+<script src="/js/forms.js?v=2"></script>
 <script src="/js/pagina/basis.js?v=1"></script>
-<script src="/js/pagina/koekeloeretoere.js?v=2"></script>
+<script src="/js/pagina/koekeloeretoere.js?v=3"></script>
 <script src="/js/hulpfuncties.js?v=1"></script>
 <script src="/js/sponsoren.js?v=11"></script>
 

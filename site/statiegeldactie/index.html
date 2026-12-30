@@ -20,12 +20,13 @@
 <link rel="stylesheet" href="/css/basis.css?v=1">
 <link rel="stylesheet" href="/css/kop.css?v=1">
 <link rel="stylesheet" href="/css/voet.css?v=1">
-<link rel="stylesheet" href="/css/componenten.css?v=1">
+<link rel="stylesheet" href="/css/componenten.css?v=2">
 <link rel="stylesheet" href="/css/paginas/statiegeldactie.css?v=1">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="msapplication-TileImage" content="/mstile-270.png">
+<noscript><style>form[data-form] { display: none !important; }</style></noscript>
 </head>
 <body>
 <div id="dc-root"><div class="st-alg-blok-1">
@@ -210,28 +211,31 @@
 </div>
 <div class="st-statiegeldactie-blok-24">
 
-<form data-dc-submit="2" class="st-statiegeldactie-formulier-1">
+<noscript data-dc-keep><p class="lb-form-melding">Dit formulier werkt alleen met JavaScript. Mail naar <a href="mailto:contact@lionsbommelerwaard.nl">contact@lionsbommelerwaard.nl</a>.</p></noscript>
+<form data-form="lionsstatiegeld" data-dc-submit="2" class="st-statiegeldactie-formulier-1">
+<div class="lb-form-hp" aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden"><label>Website<input type="text" name="hp_website" tabindex="-1" autocomplete="off"></label></div>
 <fieldset class="st-alg-groep-1">
 <legend class="st-statiegeldactie-groepkop-1">Het goede doel</legend>
 <div class="st-alg-blok-62">
-<label class="st-alg-label-3"><span>Naam goed doel of initiatief <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="naam-goed-doel-of-initiatief" type="text" required class="st-statiegeldactie-veld-1"></label>
-<label class="st-alg-label-1"><span>Contactpersoon <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="contactpersoon" type="text" required autocomplete="off" class="st-statiegeldactie-veld-1"></label>
-<label class="st-alg-label-1"><span>E-mailadres contactpersoon <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="e-mailadres-contactpersoon" type="email" required class="st-statiegeldactie-veld-1"></label>
-<label class="st-alg-label-3"><span>Website <span class="st-alg-tekst-11">(optioneel)</span></span><input name="website" type="url" placeholder="https://" class="st-statiegeldactie-veld-1"></label>
-<label class="st-alg-label-3"><span>Beschrijving van de concrete hulpvraag <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><textarea name="beschrijving-van-de-concrete-hulpvraag" required rows="4" placeholder="Waar is het geld concreet voor nodig, en voor wie?" class="st-statiegeldactie-veld-2"></textarea></label>
+<label class="st-alg-label-3"><span>Naam goed doel of initiatief <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="charity_name" type="text" required class="st-statiegeldactie-veld-1"></label>
+<label class="st-alg-label-1"><span>Contactpersoon <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="charity_contact" type="text" required autocomplete="off" class="st-statiegeldactie-veld-1"></label>
+<label class="st-alg-label-1"><span>E-mailadres contactpersoon <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="charity_email" type="email" required class="st-statiegeldactie-veld-1"></label>
+<label class="st-alg-label-3"><span>Website <span class="st-alg-tekst-11">(optioneel)</span></span><input name="charity_website" type="url" placeholder="https://" class="st-statiegeldactie-veld-1"></label>
+<label class="st-alg-label-3"><span>Beschrijving van de concrete hulpvraag <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><textarea name="message" required rows="4" placeholder="Waar is het geld concreet voor nodig, en voor wie?" class="st-statiegeldactie-veld-2"></textarea></label>
 </div>
 </fieldset>
 <fieldset class="st-alg-groep-1">
 <legend class="st-statiegeldactie-groepkop-1">Jouw gegevens</legend>
 <div class="st-alg-blok-62">
-<label class="st-alg-label-1"><span>Je naam <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="je-naam" type="text" required autocomplete="name" class="st-statiegeldactie-veld-1"></label>
-<label class="st-alg-label-1"><span>Je e-mailadres <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="je-e-mailadres" type="email" required autocomplete="email" class="st-statiegeldactie-veld-1"></label>
+<label class="st-alg-label-1"><span>Je naam <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="from_name" type="text" required autocomplete="name" class="st-statiegeldactie-veld-1"></label>
+<label class="st-alg-label-1"><span>Je e-mailadres <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="reply_to" type="email" required autocomplete="email" class="st-statiegeldactie-veld-1"></label>
 </div>
 </fieldset>
-<label class="st-alg-label-2"><input name="ik-ga-akkoord-dat-lionsclub" type="checkbox" required class="st-alg-veld-4"><span>Ik ga akkoord dat Lionsclub De Bommelerwaard deze gegevens gebruikt om het voorstel te beoordelen, zoals beschreven in de <a href="/privacy/" class="st-alg-agenda-title-1">privacyverklaring</a>.</span></label>
+<label class="st-alg-label-2"><input name="consent" type="checkbox" value="ja" required class="st-alg-veld-4"><span>Ik ga akkoord dat Lionsclub De Bommelerwaard deze gegevens gebruikt om het voorstel te beoordelen, zoals beschreven in de <a href="/privacy/" class="st-alg-agenda-title-1">privacyverklaring</a>.</span></label>
 <div class="st-alg-blok-9">
 <button type="submit" class="lb-btn lb-btn--yellow st-statiegeldactie-btn-2">Voorstel versturen</button>
 <span class="st-alg-tekst-2"><span aria-hidden="true" class="st-alg-tekst-10">*</span> verplicht veld</span>
+<p data-form-note data-dc-keep role="status" class="lb-form-melding"></p>
 </div>
 </form>
 
@@ -492,28 +496,31 @@
 </div>
 <div class="st-statiegeldactie-blok-24">
 <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
-<form onSubmit="{{ submit }}" class="st-statiegeldactie-formulier-1">
+<noscript data-dc-keep><p class="lb-form-melding">Dit formulier werkt alleen met JavaScript. Mail naar <a href="mailto:contact@lionsbommelerwaard.nl">contact@lionsbommelerwaard.nl</a>.</p></noscript>
+<form data-form="lionsstatiegeld" onSubmit="{{ submit }}" class="st-statiegeldactie-formulier-1">
+<div class="lb-form-hp" aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden"><label>Website<input type="text" name="hp_website" tabindex="-1" autocomplete="off"></label></div>
 <fieldset class="st-alg-groep-1">
 <legend class="st-statiegeldactie-groepkop-1">Het goede doel</legend>
 <div class="st-alg-blok-62">
-<label class="st-alg-label-3"><span>Naam goed doel of initiatief <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="naam-goed-doel-of-initiatief" type="text" required class="st-statiegeldactie-veld-1"></label>
-<label class="st-alg-label-1"><span>Contactpersoon <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="contactpersoon" type="text" required autocomplete="off" class="st-statiegeldactie-veld-1"></label>
-<label class="st-alg-label-1"><span>E-mailadres contactpersoon <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="e-mailadres-contactpersoon" type="email" required class="st-statiegeldactie-veld-1"></label>
-<label class="st-alg-label-3"><span>Website <span class="st-alg-tekst-11">(optioneel)</span></span><input name="website" type="url" placeholder="https://" class="st-statiegeldactie-veld-1"></label>
-<label class="st-alg-label-3"><span>Beschrijving van de concrete hulpvraag <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><textarea name="beschrijving-van-de-concrete-hulpvraag" required rows="4" placeholder="Waar is het geld concreet voor nodig, en voor wie?" class="st-statiegeldactie-veld-2"></textarea></label>
+<label class="st-alg-label-3"><span>Naam goed doel of initiatief <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="charity_name" type="text" required class="st-statiegeldactie-veld-1"></label>
+<label class="st-alg-label-1"><span>Contactpersoon <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="charity_contact" type="text" required autocomplete="off" class="st-statiegeldactie-veld-1"></label>
+<label class="st-alg-label-1"><span>E-mailadres contactpersoon <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="charity_email" type="email" required class="st-statiegeldactie-veld-1"></label>
+<label class="st-alg-label-3"><span>Website <span class="st-alg-tekst-11">(optioneel)</span></span><input name="charity_website" type="url" placeholder="https://" class="st-statiegeldactie-veld-1"></label>
+<label class="st-alg-label-3"><span>Beschrijving van de concrete hulpvraag <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><textarea name="message" required rows="4" placeholder="Waar is het geld concreet voor nodig, en voor wie?" class="st-statiegeldactie-veld-2"></textarea></label>
 </div>
 </fieldset>
 <fieldset class="st-alg-groep-1">
 <legend class="st-statiegeldactie-groepkop-1">Jouw gegevens</legend>
 <div class="st-alg-blok-62">
-<label class="st-alg-label-1"><span>Je naam <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="je-naam" type="text" required autocomplete="name" class="st-statiegeldactie-veld-1"></label>
-<label class="st-alg-label-1"><span>Je e-mailadres <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="je-e-mailadres" type="email" required autocomplete="email" class="st-statiegeldactie-veld-1"></label>
+<label class="st-alg-label-1"><span>Je naam <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="from_name" type="text" required autocomplete="name" class="st-statiegeldactie-veld-1"></label>
+<label class="st-alg-label-1"><span>Je e-mailadres <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="reply_to" type="email" required autocomplete="email" class="st-statiegeldactie-veld-1"></label>
 </div>
 </fieldset>
-<label class="st-alg-label-2"><input name="ik-ga-akkoord-dat-lionsclub" type="checkbox" required class="st-alg-veld-4"><span>Ik ga akkoord dat Lionsclub De Bommelerwaard deze gegevens gebruikt om het voorstel te beoordelen, zoals beschreven in de <a href="/privacy/" class="st-alg-agenda-title-1">privacyverklaring</a>.</span></label>
+<label class="st-alg-label-2"><input name="consent" type="checkbox" value="ja" required class="st-alg-veld-4"><span>Ik ga akkoord dat Lionsclub De Bommelerwaard deze gegevens gebruikt om het voorstel te beoordelen, zoals beschreven in de <a href="/privacy/" class="st-alg-agenda-title-1">privacyverklaring</a>.</span></label>
 <div class="st-alg-blok-9">
 <button type="submit" class="lb-btn lb-btn--yellow st-statiegeldactie-btn-2">Voorstel versturen</button>
 <span class="st-alg-tekst-2"><span aria-hidden="true" class="st-alg-tekst-10">*</span> verplicht veld</span>
+<p data-form-note data-dc-keep role="status" class="lb-form-melding"></p>
 </div>
 </form>
 </sc-if>
@@ -521,7 +528,7 @@
 <div role="status" class="st-alg-blok-51">
 <span aria-hidden="true" class="st-alg-tekst-12"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#3F6E0F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
 <h3 class="st-statiegeldactie-subkop-2">Bedankt voor je voorstel!</h3>
-<p class="st-alg-alinea-4">We bekijken het voorgestelde goede doel zorgvuldig en nemen binnen 2 werkdagen of eerder contact met je op.</p>
+<p class="st-alg-alinea-4">We bekijken het voorgestelde goede doel zorgvuldig en nemen binnen 2 werkdagen of eerder contact met je op. Je ontvangt een bevestiging per mail. Zie je die niet, kijk dan ook in je spammap.</p>
 <button type="button" onClick="{{ reset }}" class="lb-btn lb-btn--ghost st-statiegeldactie-btn-3">Nog een doel voorstellen</button>
 </div>
 </sc-if>
@@ -570,10 +577,11 @@
 
 </div></script>
 <script src="/js/dc-runtime.js"></script>
-<script src="/js/forms-config.js"></script>
-<script src="/js/forms.js"></script>
+<script src="/js/forms-config.js?v=2"></script>
+<script src="/js/forms-protection.js?v=1"></script>
+<script src="/js/forms.js?v=2"></script>
 <script src="/js/pagina/basis.js?v=1"></script>
-<script src="/js/pagina/statiegeldactie.js?v=2"></script>
+<script src="/js/pagina/statiegeldactie.js?v=3"></script>
 
 </body>
 </html>

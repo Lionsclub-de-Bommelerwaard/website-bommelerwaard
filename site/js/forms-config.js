@@ -1,9 +1,14 @@
 /*
  * Instellingen voor de formulieren.
- * endpoint: URL van de formulierverwerker (bijv. Formspree: https://formspree.io/f/xxxxxxx).
- * Leeg laten = formulieren tonen alleen de bedankmelding, zoals in het ontwerp (niets wordt verstuurd).
+ * formsUrl: adres van de e-mail-API (NodorumSolutio/web-forms-email-api), zonder schuine streep aan het eind.
+ *   Een formulier gaat naar `${formsUrl}/{formulier}`; de naam staat in data-form op het <form>-element.
+ *   Gebruik https: een pagina op https mag geen http-adres aanroepen.
+ *   Leeg = er wordt niets verstuurd en de bezoeker krijgt het verzoek om te mailen.
+ * recaptchaSiteKey: openbare sitesleutel van reCAPTCHA v3 (https://www.google.com/recaptcha/admin).
+ *   Leeg = geen reCAPTCHA. De geheime sleutel hoort alleen bij de API (RECAPTCHA_SECRET), nooit hier.
  */
 window.LIONS_FORMS = {
-  endpoint: '',
+  formsUrl: '',
+  recaptchaSiteKey: '',
   fallbackEmail: 'contact@lionsbommelerwaard.nl'
 };

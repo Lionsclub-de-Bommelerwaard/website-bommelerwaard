@@ -60,6 +60,10 @@ class Component extends LBPagina {
     return Object.assign(this.menuVals(), {
       packs: packs, main: mainV, checks: checks, total: total,
       noneChosen: n === 0, someChosen: n > 0, rides: rides,
+      // Verborgen velden: keuzes die niet als gewoon veld in het formulier staan
+      packagesVal: checks.filter(function (c) { return c.on; }).map(function (c) { return c.name + ' (' + c.price + ')'; }).join(', '),
+      totalVal: n > 0 ? total : '',
+      rideVal: rides.filter(function (r) { return r.pressed === 'true'; }).map(function (r) { return r.label; }).join(''),
       sent: sent, notSent: !sent,
       submit: function (e) { if (e && e.preventDefault) e.preventDefault(); self.setState({ sent: true }); },
       reset: function () { self.setState({ sent: false, chosen: {}, ride: '' }); }

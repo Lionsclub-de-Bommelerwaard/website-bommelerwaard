@@ -69,6 +69,10 @@ class Component extends LBPagina {
       invBorder: invoice ? '#00338D' : '#F3D97A', invBg: '#FFFFFF',
       partTxt: fmt(part), giftTxt: fmt(giftAmt), totalTxt: pre + fmt(total),
       payNote: payNote, thanks: thanks,
+      // Verborgen velden: keuzes die niet als gewoon veld in het formulier staan
+      kidsVal: kids ? String(kids) : '', giftVal: giftAmt > 0 ? fmt(giftAmt) : '',
+      packagesVal: sponsLines.map(function (l) { return l.name + ' (' + l.price + ')'; }).join(', '),
+      invoiceVal: invoice ? 'ja' : '', transferVal: invoice ? '' : 'ja',
       sent: sent, notSent: !sent,
       submit: function (e) { if (e && e.preventDefault) e.preventDefault(); self.setState({ sent: true }); },
       reset: function () { self.setState({ sent: false, extra: 0, kids: 0, gift: 0, giftOther: false, otherVal: '', invoice: false, sp: {}, wantSp: false }); }

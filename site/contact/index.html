@@ -20,12 +20,13 @@
 <link rel="stylesheet" href="/css/basis.css?v=1">
 <link rel="stylesheet" href="/css/kop.css?v=1">
 <link rel="stylesheet" href="/css/voet.css?v=1">
-<link rel="stylesheet" href="/css/componenten.css?v=1">
+<link rel="stylesheet" href="/css/componenten.css?v=2">
 <link rel="stylesheet" href="/css/paginas/contact.css?v=1">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="msapplication-TileImage" content="/mstile-270.png">
+<noscript><style>form[data-form] { display: none !important; }</style></noscript>
 </head>
 <body>
 <div id="dc-root"><div class="st-alg-blok-1">
@@ -68,7 +69,10 @@
 <section id="formulier" class="st-contact-sectie-1">
 <div class="st-alg-blok-7">
 
-<form data-dc-submit="2" class="st-contact-formulier-1">
+<noscript data-dc-keep><p class="lb-form-melding">Dit formulier werkt alleen met JavaScript. Mail naar <a href="mailto:contact@lionsbommelerwaard.nl">contact@lionsbommelerwaard.nl</a>.</p></noscript>
+<form data-form="lionscontact" data-dc-submit="2" class="st-contact-formulier-1">
+<input type="hidden" name="topic" value="algemene vraag">
+<div class="lb-form-hp" aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden"><label>Website<input type="text" name="hp_website" tabindex="-1" autocomplete="off"></label></div>
 <fieldset class="st-alg-groep-1">
 <legend class="st-alg-groepkop-1">1. Kies je onderwerp</legend>
 <div class="st-contact-blok-1">
@@ -103,10 +107,10 @@
 <fieldset class="st-alg-groep-1">
 <legend class="st-alg-groepkop-1">2. Je gegevens</legend>
 <div class="st-alg-blok-8">
-<label class="st-contact-label-1"><span>Naam <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="naam" type="text" required class="st-alg-veld-1"></label>
-<label class="st-contact-label-1"><span>E-mailadres <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="e-mailadres" type="email" required class="st-alg-veld-1"></label>
-<label class="st-contact-label-1"><span>Telefoonnummer <span class="st-alg-tekst-11">(optioneel)</span></span><input name="telefoonnummer" type="tel" class="st-alg-veld-1"></label>
-<label class="st-alg-label-1"><span>Woonplaats <span class="st-alg-tekst-11">(optioneel)</span></span><input name="woonplaats" type="text" class="st-alg-veld-1"></label>
+<label class="st-contact-label-1"><span>Naam <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="from_name" type="text" required class="st-alg-veld-1"></label>
+<label class="st-contact-label-1"><span>E-mailadres <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="reply_to" type="email" required class="st-alg-veld-1"></label>
+<label class="st-contact-label-1"><span>Telefoonnummer <span class="st-alg-tekst-11">(optioneel)</span></span><input name="phone" type="tel" class="st-alg-veld-1"></label>
+<label class="st-alg-label-1"><span>Woonplaats <span class="st-alg-tekst-11">(optioneel)</span></span><input name="city" type="text" class="st-alg-veld-1"></label>
 
 
 
@@ -116,14 +120,15 @@
 
 <fieldset class="st-alg-groep-1">
 <legend class="st-alg-groepkop-1">3. Je bericht</legend>
-<label class="st-alg-label-1"><span>Je vraag <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><textarea name="bericht" required rows="5" class="st-alg-veld-3"></textarea></label>
+<label class="st-alg-label-1"><span>Je vraag <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><textarea name="message" required rows="5" class="st-alg-veld-3"></textarea></label>
 </fieldset>
 
-<label class="st-alg-label-2"><input name="ik-ga-akkoord-dat-lionsclub" type="checkbox" required class="st-alg-veld-4"><span>Ik ga akkoord dat Lionsclub De Bommelerwaard mijn gegevens gebruikt om op dit bericht te reageren, zoals beschreven in de <a href="/privacy/" class="st-alg-agenda-title-1">privacyverklaring</a>.</span></label>
+<label class="st-alg-label-2"><input name="consent" type="checkbox" value="ja" required class="st-alg-veld-4"><span>Ik ga akkoord dat Lionsclub De Bommelerwaard mijn gegevens gebruikt om op dit bericht te reageren, zoals beschreven in de <a href="/privacy/" class="st-alg-agenda-title-1">privacyverklaring</a>.</span></label>
 
 <div class="st-alg-blok-9">
 <button type="submit" class="lb-btn lb-btn--blue st-alg-btn-2">Verstuur bericht</button>
 <span class="st-alg-tekst-2"><span aria-hidden="true" class="st-alg-tekst-10">*</span> verplicht veld</span>
+<p data-form-note data-dc-keep role="status" class="lb-form-melding"></p>
 </div>
 </form>
 
@@ -262,7 +267,10 @@
 <section id="formulier" class="st-contact-sectie-1">
 <div class="st-alg-blok-7">
 <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
-<form onSubmit="{{ submit }}" class="st-contact-formulier-1">
+<noscript data-dc-keep><p class="lb-form-melding">Dit formulier werkt alleen met JavaScript. Mail naar <a href="mailto:contact@lionsbommelerwaard.nl">contact@lionsbommelerwaard.nl</a>.</p></noscript>
+<form data-form="lionscontact" onSubmit="{{ submit }}" class="st-contact-formulier-1">
+<input type="hidden" name="topic" value="{{ topicLabel }}">
+<div class="lb-form-hp" aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden"><label>Website<input type="text" name="hp_website" tabindex="-1" autocomplete="off"></label></div>
 <fieldset class="st-alg-groep-1">
 <legend class="st-alg-groepkop-1">1. Kies je onderwerp</legend>
 <div class="st-contact-blok-1">
@@ -277,38 +285,38 @@
 <fieldset class="st-alg-groep-1">
 <legend class="st-alg-groepkop-1">2. Je gegevens</legend>
 <div class="st-alg-blok-8">
-<label class="st-contact-label-1"><span>Naam <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="naam" type="text" required class="st-alg-veld-1"></label>
-<label class="st-contact-label-1"><span>E-mailadres <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="e-mailadres" type="email" required class="st-alg-veld-1"></label>
-<label class="st-contact-label-1"><span>Telefoonnummer <span class="st-alg-tekst-11">(optioneel)</span></span><input name="telefoonnummer" type="tel" class="st-alg-veld-1"></label>
-<label class="st-alg-label-1"><span>Woonplaats <span class="st-alg-tekst-11">(optioneel)</span></span><input name="woonplaats" type="text" class="st-alg-veld-1"></label>
+<label class="st-contact-label-1"><span>Naam <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="from_name" type="text" required class="st-alg-veld-1"></label>
+<label class="st-contact-label-1"><span>E-mailadres <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="reply_to" type="email" required class="st-alg-veld-1"></label>
+<label class="st-contact-label-1"><span>Telefoonnummer <span class="st-alg-tekst-11">(optioneel)</span></span><input name="phone" type="tel" class="st-alg-veld-1"></label>
+<label class="st-alg-label-1"><span>Woonplaats <span class="st-alg-tekst-11">(optioneel)</span></span><input name="city" type="text" class="st-alg-veld-1"></label>
 <sc-if value="{{ isFiets }}" hint-placeholder-val="{{ false }}">
 <fieldset class="st-contact-groep-1">
 <legend class="st-contact-groepkop-1">Over de fiets(en)</legend>
-<label class="st-contact-label-2"><span>Ophaaladres <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="ophaaladres" type="text" required placeholder="Straat, huisnummer en plaats" class="st-alg-veld-1"></label>
-<label class="st-contact-label-1"><span>Aantal fietsen <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="aantal-fietsen" type="number" required class="st-alg-veld-1"></label>
-<label class="st-alg-label-1"><span>Rijden ze nog? <span class="st-alg-tekst-11">(optioneel)</span></span><select name="rijden-ze-nog" class="st-alg-veld-2"><option>Weet ik niet</option><option>Ja</option><option>Nee</option></select></label>
+<label class="st-contact-label-2"><span>Ophaaladres <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="pickup_address" type="text" required placeholder="Straat, huisnummer en plaats" class="st-alg-veld-1"></label>
+<label class="st-contact-label-1"><span>Aantal fietsen <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="bike_count" type="number" required class="st-alg-veld-1"></label>
+<label class="st-alg-label-1"><span>Rijden ze nog? <span class="st-alg-tekst-11">(optioneel)</span></span><select name="bikes_working" class="st-alg-veld-2"><option>Weet ik niet</option><option>Ja</option><option>Nee</option></select></label>
 </fieldset>
 </sc-if>
 <sc-if value="{{ isInlever }}" hint-placeholder-val="{{ false }}">
 <fieldset class="st-contact-groep-1">
 <legend class="st-contact-groepkop-1">Over je organisatie</legend>
-<label class="st-contact-label-1"><span>Naam bedrijf of instantie <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="naam-bedrijf-of-instantie" type="text" required class="st-alg-veld-1"></label>
-<label class="st-contact-label-1"><span>Adres <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="adres" type="text" required class="st-alg-veld-1"></label>
-<label class="st-contact-label-1"><span>Aantal medewerkers of bezoekers <span class="st-alg-tekst-11">(optioneel)</span></span><input name="aantal-medewerkers-of-bezoekers" type="number" class="st-alg-veld-1"></label>
+<label class="st-contact-label-1"><span>Naam bedrijf of instantie <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="company" type="text" required class="st-alg-veld-1"></label>
+<label class="st-contact-label-1"><span>Adres <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="address" type="text" required class="st-alg-veld-1"></label>
+<label class="st-contact-label-1"><span>Aantal medewerkers of bezoekers <span class="st-alg-tekst-11">(optioneel)</span></span><input name="people_count" type="number" class="st-alg-veld-1"></label>
 </fieldset>
 </sc-if>
 <sc-if value="{{ isSponsor }}" hint-placeholder-val="{{ false }}">
 <fieldset class="st-contact-groep-1">
 <legend class="st-contact-groepkop-1">Over je sponsoring</legend>
-<label class="st-contact-label-1"><span>Bedrijfsnaam <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="bedrijfsnaam" type="text" required class="st-alg-veld-1"></label>
-<label class="st-alg-label-1"><span>Interesse in <span class="st-alg-tekst-11">(optioneel)</span></span><select name="interesse-in" class="st-alg-veld-2"><option>Algemeen sponsorschap</option><option>De Slag om Bommel</option><option>Koekeloeretoere</option><option>Varen met ouderen</option></select></label>
+<label class="st-contact-label-1"><span>Bedrijfsnaam <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="company" type="text" required class="st-alg-veld-1"></label>
+<label class="st-alg-label-1"><span>Interesse in <span class="st-alg-tekst-11">(optioneel)</span></span><select name="interest" class="st-alg-veld-2"><option>Algemeen sponsorschap</option><option>De Slag om Bommel</option><option>Koekeloeretoere</option><option>Varen met ouderen</option></select></label>
 </fieldset>
 </sc-if>
 <sc-if value="{{ isDoel }}" hint-placeholder-val="{{ false }}">
 <fieldset class="st-contact-groep-1">
 <legend class="st-contact-groepkop-1">Over het goede doel</legend>
-<label class="st-contact-label-1"><span>Naam goed doel of stichting <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="naam-goed-doel-of-stichting" type="text" required class="st-alg-veld-1"></label>
-<label class="st-contact-label-1"><span>Website <span class="st-alg-tekst-11">(optioneel)</span></span><input name="website" type="url" placeholder="https://" class="st-alg-veld-1"></label>
+<label class="st-contact-label-1"><span>Naam goed doel of stichting <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><input name="charity_name" type="text" required class="st-alg-veld-1"></label>
+<label class="st-contact-label-1"><span>Website <span class="st-alg-tekst-11">(optioneel)</span></span><input name="charity_website" type="url" placeholder="https://" class="st-alg-veld-1"></label>
 </fieldset>
 </sc-if>
 </div>
@@ -316,14 +324,15 @@
 
 <fieldset class="st-alg-groep-1">
 <legend class="st-alg-groepkop-1">3. Je bericht</legend>
-<label class="st-alg-label-1"><span>{{ msgLabel }} <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><textarea name="bericht" required rows="5" class="st-alg-veld-3"></textarea></label>
+<label class="st-alg-label-1"><span>{{ msgLabel }} <span aria-hidden="true" class="st-alg-tekst-10">*</span></span><textarea name="message" required rows="5" class="st-alg-veld-3"></textarea></label>
 </fieldset>
 
-<label class="st-alg-label-2"><input name="ik-ga-akkoord-dat-lionsclub" type="checkbox" required class="st-alg-veld-4"><span>Ik ga akkoord dat Lionsclub De Bommelerwaard mijn gegevens gebruikt om op dit bericht te reageren, zoals beschreven in de <a href="/privacy/" class="st-alg-agenda-title-1">privacyverklaring</a>.</span></label>
+<label class="st-alg-label-2"><input name="consent" type="checkbox" value="ja" required class="st-alg-veld-4"><span>Ik ga akkoord dat Lionsclub De Bommelerwaard mijn gegevens gebruikt om op dit bericht te reageren, zoals beschreven in de <a href="/privacy/" class="st-alg-agenda-title-1">privacyverklaring</a>.</span></label>
 
 <div class="st-alg-blok-9">
 <button type="submit" class="lb-btn lb-btn--blue st-alg-btn-2">Verstuur bericht</button>
 <span class="st-alg-tekst-2"><span aria-hidden="true" class="st-alg-tekst-10">*</span> verplicht veld</span>
+<p data-form-note data-dc-keep role="status" class="lb-form-melding"></p>
 </div>
 </form>
 </sc-if>
@@ -331,7 +340,7 @@
 <div role="status" class="st-alg-blok-10">
 <span aria-hidden="true" class="st-alg-tekst-12"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#3F6E0F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
 <h2 class="st-alg-kop-2">Bedankt voor je bericht!</h2>
-<p class="st-alg-alinea-4">We hebben je bericht over <strong>{{ topicLabel }}</strong> ontvangen. Een van de Lions neemt binnen 2 werkdagen of eerder contact met je op.</p>
+<p class="st-alg-alinea-4">We hebben je bericht over <strong>{{ topicLabel }}</strong> ontvangen. Een van de Lions neemt binnen 2 werkdagen of eerder contact met je op. Je ontvangt een bevestiging per mail. Zie je die niet, kijk dan ook in je spammap.</p>
 <button type="button" onClick="{{ reset }}" class="lb-btn lb-btn--ghost st-alg-btn-3">Nog een bericht sturen</button>
 </div>
 </sc-if>
@@ -400,10 +409,11 @@
 
 </div></script>
 <script src="/js/dc-runtime.js"></script>
-<script src="/js/forms-config.js"></script>
-<script src="/js/forms.js"></script>
+<script src="/js/forms-config.js?v=2"></script>
+<script src="/js/forms-protection.js?v=1"></script>
+<script src="/js/forms.js?v=2"></script>
 <script src="/js/pagina/basis.js?v=1"></script>
-<script src="/js/pagina/contact.js?v=2"></script>
+<script src="/js/pagina/contact.js?v=3"></script>
 
 </body>
 </html>

@@ -10,6 +10,16 @@ Ze gebruiken alleen de ingebouwde testrunner van Node (18 of nieuwer), dus er ho
 npm test
 ```
 
+## Formulieren
+De vijf formulieren (contact, statiegeldactie, varen met ouderen, Koekeloeretoere en sponsoring) sturen hun gegevens als JSON
+naar de e-mail-API, op dezelfde manier als de website van Nodorum Solutio. De API mailt de club en stuurt de inzender een bevestiging.
+
+- `site/js/forms-config.js`: adres van de API (`formsUrl`) en de openbare reCAPTCHA-sleutel. Zolang `formsUrl` leeg is, wordt er
+  niets verstuurd en vraagt het formulier de bezoeker om te mailen.
+- `site/js/forms.js`: versturen en meldingen. `site/js/forms-protection.js`: honeypot, invultijd en reCAPTCHA v3.
+- `email-templates/`: de mails per formulier, met uitleg over het aansluiten op de API.
+- Een nieuw veld in een formulier hoort ook in het sjabloon; `npm test` controleert dat.
+
 ## Deployen
 Een push naar `main` bouwt en publiceert de site naar SmarterASP.net via FTP. De deploy-build kopieert `site/` naar `dist/` en minimaliseert alle JavaScript-bestanden; de bronbestanden blijven leesbaar.
 
