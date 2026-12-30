@@ -43,7 +43,7 @@
 #dc-root .st-agenda-beeld-3 { flex: 1 1 260px; min-width: 0; width: 100%; height: 240px; object-fit: cover; object-position: 50% 45%; display: block; }
 #dc-root .st-agenda-blok-7 { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
 #dc-root .st-agenda-ev-3 { background: #FFFFFF; border: 2px solid #D6DDEA; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }
-#dc-root .st-agenda-beeld-4 { height: 160px; width: 100%; object-fit: cover; object-position: 62% 60%; display: block; }
+#dc-root .st-agenda-beeld-4 { height: 160px; width: 100%; object-fit: cover; object-position: 50% 40%; display: block; }
 #dc-root .st-agenda-blok-8 { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
 #dc-root .st-agenda-link-2 { color: #13203F; text-decoration: none; }
 #dc-root .st-agenda-alinea-2 { margin: 0; color: #55565A; font-size: 15px; flex: 1; }
