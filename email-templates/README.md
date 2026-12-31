@@ -19,8 +19,9 @@ Afzender en ontvanger zijn `info@lionsbommelerwaard.nl`; die mailbox moet dus vi
 De namen hebben geen koppelteken: ze zijn ook de actie van reCAPTCHA v3, en die staat geen koppeltekens toe.
 
 ## Aansluiten
-1. Kopieer de json-bestanden naar `email-server/Templates/`.
-2. Voeg de domeinen van de website toe aan `ALLOWED_ORIGINS`, ook `lionsbommelerwaard.nl` zelf.
-3. Voeg de mailserver van `lionsbommelerwaard.nl` toe als `SMTP_DOMAINS`. Het wachtwoord hoort in de GitHub-secrets van de API.
-4. Zet `RECAPTCHA_SECRET` van de sleutel die ook in de website staat.
-5. Vul `formsUrl` en `recaptchaSiteKey` in `site/js/forms-config.js` in.
+De API is hierop voorbereid in de branch `lions-forms`. Bij een wijziging in deze map moeten de json-bestanden ook daar worden bijgewerkt.
+
+1. Zet in de API-repo de GitHub-secrets `RECAPTCHA_SECRET_LIONS` en `SMTP_DOMAINS__3__HOST`, `PORT`, `USER` en `PASSWORD`.
+2. Zet `SMTP_DOMAINS__3__HOSTNAME` op `lionsbommelerwaard.nl`, pas vlak voor het mergen: zonder de branch start de API met die waarde niet.
+3. Merge `lions-forms` naar `main`; dat deployt de API meteen.
+4. Test de API en merge daarna pas de website.
