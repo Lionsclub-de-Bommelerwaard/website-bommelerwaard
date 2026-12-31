@@ -28,3 +28,6 @@
 #dc-root .st-vreemd-en-oud-geld-blok-9 { padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 8px; }
 #dc-root .st-vreemd-en-oud-geld-subkop-1 { margin: 0; font-size: 21px; line-height: 1.25; }
 #dc-root .st-vreemd-en-oud-geld-beeld-3 { height: 200px; width: 100%; object-fit: cover; object-position: 58% 52%; display: block; }
+
+/* Jaarverslag 2026: zo wordt 1 euro € 1,47 */
+#dc-root .st-vreemd-en-oud-geld-intro { max-width: 720px; margin: -8px 0 24px; font-size: 17px; line-height: 1.55; color: #13203F; }
